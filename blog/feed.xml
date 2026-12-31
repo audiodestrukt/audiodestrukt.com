@@ -5,9 +5,15 @@
     <link>https://audiodestrukt.com</link>
     <description>A poke in the ear with a sharp stick.</description>
     <language>en-us</language>
-    <lastBuildDate>Tue, 10 Nov 2026 10:26:21 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 17:53:25 +0000</lastBuildDate>
     <atom:link href="https://audiodestrukt.com/blog/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
+      <title>freedj is 1.0</title>
+      <link>https://audiodestrukt.com/blog/posts/freedj-1-0.html</link>
+      <guid isPermaLink="true">https://audiodestrukt.com/blog/posts/freedj-1-0.html</guid>
+      <pubDate>Thu, 31 Dec 2026 10:00:00 +0000</pubDate>
+      <description>freedj-3000, which ships as OpenDeck, got its 1.0 tag on December 13. It's at 1.0.3 now. It is an open-source DJ deck with a CDJ-3000's screen and behaviour that joins a Pro DJ Link network as one more player, next to real CDJs, XDJs and rekordbox. It started in March as one long day of Rust and sat until late…</description>
+    </item>    <item>
       <title>freedj plays stems now, from a USB format someone else was kind enough to publish</title>
       <link>https://audiodestrukt.com/blog/posts/freedj-stems-overcue.html</link>
       <guid isPermaLink="true">https://audiodestrukt.com/blog/posts/freedj-stems-overcue.html</guid>
@@ -121,12 +127,6 @@
       <guid isPermaLink="true">https://audiodestrukt.com/blog/posts/sound-libraries.html</guid>
       <pubDate>Thu, 20 Feb 2025 14:05:31 +0000</pubDate>
       <description>Sound libraries I’m trying to build Seq66 on OSX right now. I figured it would be straightforward since everything is mostly POSIX. Turns out that libasound isn’t really ported to mac. This led me to look into what other libraries are out there right now. http://libsound.io/ I have never heard of libsound. These all have such generic names that it’s…</description>
-    </item>    <item>
-      <title>Recording rig</title>
-      <link>https://audiodestrukt.com/blog/posts/recording-rig.html</link>
-      <guid isPermaLink="true">https://audiodestrukt.com/blog/posts/recording-rig.html</guid>
-      <pubDate>Fri, 24 Jan 2025 03:13:06 +0000</pubDate>
-      <description>Recording rig I have been setting up a new recording rack in my studio. It has been a long time since I did any serious recording so I’m kind of re-learning things like patchbay configuration. I have an old M-Audio ProFire 2626 set up on a SFF PC in this old Grundorf rack case. I’m setting up two mic pres…</description>
     </item>
   </channel>
 </rss>

@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>freedj is 1.0 — AudioDestrukt</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="AudioDestrukt">
+  <meta property="og:title" content="freedj is 1.0">
+  <meta property="og:description" content="freedj-3000, which ships as OpenDeck, got its 1.0 tag on December 13. It's at 1.0.3 now. It is an open-source DJ deck with a CDJ-3000's screen and behaviour that joins a Pro DJ Link network as one more player, next…">
+  <meta property="og:url" content="https://audiodestrukt.com/blog/posts/freedj-1-0.html">
+  <meta property="og:image" content="https://audiodestrukt.com/images/2026-12-31_freedj-1-0_ipad.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://audiodestrukt.com/images/2026-12-31_freedj-1-0_ipad.png">
+  <meta name="description" content="freedj-3000, which ships as OpenDeck, got its 1.0 tag on December 13. It's at 1.0.3 now. It is an open-source DJ deck with a CDJ-3000's screen and behaviour that joins a Pro DJ Link network as one more player, next…">
+  <link rel="alternate" type="application/rss+xml" title="AudioDestrukt Blog" href="https://audiodestrukt.com/blog/feed.xml">
+  <style>
+    :root {
+      --bg: #0d0d0d;
+      --surface: #161616;
+      --surface2: #1e1e1e;
+      --border: #2a2a2a;
+      --accent: #c8ff00;
+      --accent2: #ff3c00;
+      --text: #e8e8e8;
+      --muted: #777;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Courier New', Courier, monospace;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 2rem;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      background: rgba(13,13,13,0.95);
+      backdrop-filter: blur(8px);
+      z-index: 100;
+    }
+
+    .logo {
+      font-size: 1.3rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .logo span { color: var(--accent); }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 2rem;
+    }
+
+    nav ul li a {
+      color: var(--muted);
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    nav ul li a:hover { color: var(--text); text-decoration: none; }
+    nav ul li a.active { color: var(--accent); }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 4rem 2rem;
+    }
+
+    .page-title {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 3rem;
+    }
+
+    /* POST LIST */
+    .post-list { list-style: none; }
+
+    .post-item {
+      border-bottom: 1px solid var(--border);
+      padding: 2rem 0;
+    }
+
+    .post-item:first-child { padding-top: 0; }
+
+    .post-meta {
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+
+    .post-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 0.75rem;
+      line-height: 1.2;
+    }
+
+    .post-title a { color: #fff; }
+    .post-title a:hover { color: var(--accent); text-decoration: none; }
+
+    .post-excerpt {
+      font-size: 0.85rem;
+      color: var(--text);
+      margin-bottom: 0.75rem;
+    }
+
+    .post-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .tag {
+      font-size: 0.6rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.15rem 0.45rem;
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    /* PAGINATION */
+    .pagination {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 3rem;
+      font-size: 0.8rem;
+    }
+
+    .pagination a {
+      border: 1px solid var(--border);
+      padding: 0.5rem 1rem;
+      color: var(--text);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 0.75rem;
+    }
+
+    .pagination a:hover { border-color: var(--text); text-decoration: none; }
+    .pagination .page-info { color: var(--muted); font-size: 0.7rem; letter-spacing: 0.1em; }
+    .pagination .spacer { flex: 1; }
+
+    /* SINGLE POST */
+    .post-header { margin-bottom: 3rem; }
+
+    .post-header h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
+    }
+
+    .post-body { font-size: 0.92rem; }
+
+    .post-body h1, .post-body h2, .post-body h3 {
+      color: #fff;
+      font-weight: 700;
+      margin: 2rem 0 0.75rem;
+    }
+
+    .post-body h1 { font-size: 1.4rem; }
+    .post-body h2 { font-size: 1.2rem; }
+    .post-body h3 { font-size: 1rem; }
+
+    .post-body p {
+      color: var(--text);
+      margin-bottom: 1.25rem;
+      line-height: 1.8;
+    }
+
+    .post-body a { color: var(--accent); }
+
+    .post-body strong { color: var(--text); }
+
+    .post-body pre {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      padding: 1rem;
+      overflow-x: auto;
+      margin: 1.25rem 0;
+      font-size: 0.8rem;
+      line-height: 1.6;
+    }
+
+    .post-body code {
+      font-family: 'Courier New', Courier, monospace;
+      color: var(--accent);
+    }
+
+    .post-body pre code {
+      color: var(--text);
+    }
+
+    .post-body .table-wrap { overflow-x: auto; margin: 1.25rem 0; }
+    .post-body table {
+      border-collapse: collapse;
+      width: 100%;
+      font-size: 0.85rem;
+      line-height: 1.5;
+      font-variant-numeric: tabular-nums;
+    }
+    .post-body th, .post-body td {
+      border: 1px solid var(--border);
+      padding: 0.45rem 0.6rem;
+      text-align: left;
+      vertical-align: top;
+    }
+    .post-body th { background: var(--surface2); color: var(--text); font-weight: 600; }
+
+    .post-body ul, .post-body ol {
+      margin: 0 0 1.25rem 1.5rem;
+      line-height: 1.8;
+    }
+
+    .post-body li { margin-bottom: 0.4rem; }
+
+    .post-body img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 1.5rem 0;
+      border: 1px solid var(--border);
+    }
+
+    .post-nav {
+      display: flex;
+      justify-content: space-between;
+      padding-top: 3rem;
+      margin-top: 3rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.75rem;
+      gap: 1rem;
+    }
+
+    .post-nav a {
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .post-nav a:hover { color: var(--text); text-decoration: none; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      max-width: 780px;
+      margin: 0 auto;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 600px) {
+      nav ul { display: none; }
+      .post-header h1 { font-size: 1.5rem; }
+    }
+</style>
+</head>
+<body>
+  <nav>
+    <a href="/index.html" class="logo">audio<span>destrukt</span></a>
+    <ul>
+      <li><a href="/index.html#plugin">Plugin</a></li>
+      <li><a href="/index.html#features">Features</a></li>
+      <li><a href="/index.html#download">Download</a></li>
+      <li><a href="/index.html#about">About</a></li>
+      <li><a href="/blog/index.html" class="active">Blog</a></li>
+    </ul>
+  </nav>
+  <div class="container">
+    <div class="post-header">
+      <div class="post-meta"><a href="/blog/index.html">Blog</a> &mdash; December 31, 2026</div>
+      <h1>freedj is 1.0</h1>
+      <div class="post-tags" style="margin-top:0.75rem"><span class="tag">opendeck</span><span class="tag">dj</span><span class="tag">rust</span><span class="tag">pro dj link</span><span class="tag">rekordbox</span><span class="tag">release</span></div>
+    </div>
+    <div class="post-body">
+<p><a href="https://github.com/audiodestrukt/freedj-3000">freedj-3000</a>, which ships as OpenDeck, got its 1.0 tag on December 13. It's at 1.0.3 now. It is an open-source DJ deck with a CDJ-3000's screen and behaviour that joins a Pro DJ Link network as one more player, next to real CDJs, XDJs and rekordbox.</p>
+<p><img src="/images/2026-12-31_freedj-1-0_ipad.png" alt="OpenDeck's CDJ-3000 faceplate on an iPad, a track playing with hot cues set" loading="lazy"></p>
+<p>It started in March as one long day of Rust and sat until late August. In October I wrote that I'd <a href="/blog/posts/cloning-an-xdj-1000.html">cloned an XDJ-1000</a>, at 268 commits. The 1.0 tag is commit 840.</p>
+<h2>What 1.0 means</h2>
+<p>It doesn't mean finished. It means I'd play a set on it, and that the things a deck must never get wrong are tested. The 1.0.0 release was four fixes of that kind:</p>
+<ul><li><strong>Your cues are kept.</strong> Hot cues and memory points set on the deck are saved per track and are back the next time it loads. The audio file and the stick are never written.</li><li><strong>Beat 1 is where the groove comes in.</strong> The analyser used to call the file's first beat beat 1, so a track that opens on a pickup had every bar line off. On 31 house tracks analysed by rekordbox it now agrees with rekordbox's beat 1 on 27.</li><li><strong>The sound survives an output change.</strong> Headphones in or out, AirPlay, a USB card pulled and put back: the output is rebuilt on every platform. Before, only Linux did that.</li><li><strong>Loops hold their place</strong> in what the deck sends on Link while paused, and where a timecode record picks up.</li></ul>
+<p>Then 1.0.1 to 1.0.3 were nearly all SYNC. A tester's video and a TrimUI handheld on Wi-Fi showed a synced deck sliding off the master and snapping back. The causes were a sound card queue that PipeWire reports as zero, Wi-Fi beat packets that land late by a different amount each time, and an output thread that sleeps through its own period. Each one has a test now, and the write-up is in <a href="https://github.com/audiodestrukt/freedj-3000/blob/main/docs/bugfixes/sync-stability.md">sync-stability.md</a>. On that handheld against my real XDJ-1000MK2, SYNC stayed within 2.3 ms of a constant offset over 5 minutes.</p>
+<h2>What it does</h2>
+<p>The whole list, with what was tested where, is <a href="https://github.com/audiodestrukt/freedj-3000/blob/main/docs/FEATURES.md">FEATURES.md</a>. The short version:</p>
+<ul><li><strong>A CDJ-3000 screen and faceplate</strong>, or the XDJ-1000MK2's, switchable in MENU. Hot cues A to H, memory cues, loops, BEAT JUMP, SLIP, QUANTIZE, reverse, KEY SHIFT, vinyl and CDJ jog modes.</li><li><strong>Pro DJ Link, both ways.</strong> It takes a free player number, syncs to the master or becomes it, and browses and loads from other players' sticks and from rekordbox. It also serves its own music: a CDJ-3000 lists, loads and plays OpenDeck's tracks with OpenDeck's grid, waveforms, key and cues.</li><li><strong>rekordbox sticks</strong> read directly: playlists, grids, cues with their colours, loops, phrases.</li><li><strong>Its own analysis</strong> for everything else: BPM and grid (222 of 226 tempos exact against rekordbox on my test stick, grids 1.3 ms from rekordbox's at the median), key, phrases, beat 1.</li><li><strong>Stems.</strong> Prepared ones from <a href="/blog/posts/freedj-stems-overcue.html">OverCue</a>'s open format, or split on the device, starting at the playhead.</li><li><strong>DVS.</strong> Serato control vinyl on a turntable plays the deck.</li><li><strong>MIDI controllers</strong>, with a learn mode.</li></ul>
+<p><img src="/images/2026-12-31_freedj-1-0_stems.png" alt="The STEMS panel on the CDJ-3000 screen" loading="lazy"></p>
+<h2>Against the real thing</h2>
+<p>The README now opens with <a href="https://github.com/audiodestrukt/freedj-3000#how-it-compares-to-stock-cdjxdj-hardware">a table</a> setting OpenDeck beside stock Pioneer hardware. The rule is that a lead is only claimed where both sides have a number, and Pioneer's side comes from its manuals or from a unit measured from the outside. A few rows:</p>
+<div class="table-wrap"><table><thead><tr><th></th><th>Stock Pioneer</th><th>OpenDeck</th></tr></thead><tbody><tr><td>Link beat timing, spread of the beat interval</td><td>XDJ-1000MK2: 1.33 ms</td><td>1.23 ms</td></tr><tr><td>Beat grid resolution</td><td>rekordbox export: 1 ms</td><td>one sample (0.021 ms at 48 kHz)</td></tr><tr><td>Highest file sample rate</td><td>CDJ-3000: 96 kHz</td><td>192 kHz</td></tr><tr><td>Hot cues / memory points per track</td><td>CDJ-3000: 8 / 10</td><td>8 / 10</td></tr><tr><td>Price</td><td>CDJ-3000: $2,299 at launch</td><td>free, on a computer you have or a ~$80 Raspberry Pi 5</td></tr></tbody></table></div>
+<p>Several rows still say "to measure on Pioneer hardware", load time among them. <code>make bench-vs-pioneer</code> measures OpenDeck's side again on your own machine.</p>
+<h2>Where to get it</h2>
+<p>One tag builds everything, and it's all on the <a href="https://github.com/audiodestrukt/freedj-3000/releases/tag/v1.0.3">1.0.3 release</a>:</p>
+<ul><li>Windows, macOS and Linux (x86_64 and ARM, so a Raspberry Pi 5)</li><li>Android</li><li>a VST3 / CLAP plugin, so the deck runs inside a DAW</li><li>R36 and TrimUI handhelds, with the game pad as the controls</li><li>or <a href="https://audiodestrukt.github.io/freedj-3000/">try it in the browser</a> without installing anything</li></ul>
+<p>On iPad and iPhone it is <a href="https://apps.apple.com/app/id6807472453">OpenDeck DJ on the App Store</a>. The store still has 0.3.44. 1.0 hasn't cleared App Review yet.</p>
+<h2>Thanks</h2>
+<p>Two people sent real work in before 1.0:</p>
+<ul><li><strong>Marius Dege</strong> (<a href="https://github.com/degeable">@degeable</a>): MIDI learn, the direction lever (REV and SLIP REV), BEAT JUMP and QUANTIZE values, and beat jumps resolved on the audio side.</li><li><strong>David</strong> (<a href="https://github.com/mortalinstrument">@mortalinstrument</a>): browsing a CDJ-3000 over LINK, loading from a linked player while it downloads, the iOS audio session, and the WAVEFORM view, tested on his real CDJ-3000.</li></ul>
+<p>Thanks also to the testers who sent videos of it going wrong next to real decks, to <a href="https://djl-analysis.deepsymmetry.org/djl-analysis/">Deep Symmetry</a> for the protocol analysis everything here stands on, and to the OverCue folks for publishing their stems format.</p>
+<h2>What's next</h2>
+<ul><li><strong>More real hardware.</strong> A lot of the CDJ-3000 work was done against an emulated unit. The rows in the feature list that say "emulator" need a real one.</li><li><strong>The empty cells in the benchmark table</strong>, measured on Pioneer units.</li><li><strong>Analysis.</strong> Drum and bass at full tempo, and the 4:5 and 2:3 tempo mistakes.</li><li><strong>One controller for several decks</strong>, and decks that play out over the network to a mixer. Both are on main already.</li></ul>
+<p>If you have CDJs and try it next to them, I'd like to hear what breaks: <a href="https://github.com/audiodestrukt/freedj-3000/issues">issues are here</a>.</p>
+<p><em>freedj-3000 and OpenDeck are independent projects, not affiliated with or endorsed by AlphaTheta, Pioneer DJ, Serato or OverCue. CDJ-3000, XDJ-1000MK2 and rekordbox are AlphaTheta's trademarks, named here to describe compatibility.</em></p>
+    </div>
+    <div class="post-nav">
+      <div></div>
+      <div><a href="/blog/posts/freedj-stems-overcue.html">freedj plays stems now, from a USB format someone else was kind enough to publish &rarr;</a></div>
+    </div>
+  </div>
+  <footer>
+    <span>audio<span style="color:var(--accent)">destrukt</span></span>
+    <span>&copy; 2025 AudioDestrukt</span>
+  </footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "f393b960e25f42828910e441d26fa18c"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
